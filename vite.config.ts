@@ -4,6 +4,10 @@ import { VitePWA } from 'vite-plugin-pwa'
 
 // https://vite.dev/config/
 export default defineConfig({
+  // Wenn du in einem Unterordner deployst, z.B. /anatorush/
+  // dann kommentiere die nächste Zeile ein und passe den Pfad an:
+  // base: '/anatorush/',
+
   plugins: [
     react(),
     VitePWA({
