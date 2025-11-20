@@ -1,0 +1,59 @@
+.pelvis-skull-module {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  background: var(--bg-primary);
+}
+
+.pelvis-skull-module .module-header {
+  padding: 1.5rem;
+  background: linear-gradient(180deg, var(--bg-secondary) 0%, transparent 100%);
+  text-align: center;
+}
+
+.pelvis-canvas {
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, var(--bg-secondary), var(--bg-primary));
+}
+
+.options-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  padding: 2rem;
+  background: linear-gradient(0deg, var(--bg-secondary) 0%, transparent 100%);
+}
+
+.option-button {
+  padding: 1.5rem;
+  background: var(--bg-tertiary);
+  border: 2px solid var(--neon-blue);
+  border-radius: 1.5rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.option-button:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0, 212, 255, 0.3);
+}
+
+.option-button.selected {
+  background: var(--neon-green);
+  border-color: var(--neon-green);
+  opacity: 0.5;
+}
+
+.option-german {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.option-latin {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  font-style: italic;
+}

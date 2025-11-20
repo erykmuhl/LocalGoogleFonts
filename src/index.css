@@ -1,0 +1,359 @@
+/* AnatoRush - Pflege Edition */
+/* Dark Mode Neon Theme */
+
+:root {
+  /* Color Palette */
+  --bg-primary: #0a0e27;
+  --bg-secondary: #121833;
+  --bg-tertiary: #1a2040;
+
+  /* Neon Colors */
+  --neon-blue: #00d4ff;
+  --neon-pink: #ff006e;
+  --neon-green: #00ff88;
+  --neon-purple: #b830ff;
+  --neon-yellow: #ffeb3b;
+
+  /* Anatomical Colors */
+  --bone-color: #f5e6d3;
+  --muscle-color: #ff4757;
+  --cartilage-color: #8ecae6;
+  --ligament-color: #a8dadc;
+
+  /* UI Colors */
+  --text-primary: #ffffff;
+  --text-secondary: #b8c5db;
+  --success: var(--neon-green);
+  --error: var(--neon-pink);
+  --warning: var(--neon-yellow);
+
+  /* Shadows & Glows */
+  --glow-sm: 0 0 10px currentColor;
+  --glow-md: 0 0 20px currentColor, 0 0 40px currentColor;
+  --glow-lg: 0 0 30px currentColor, 0 0 60px currentColor, 0 0 90px currentColor;
+
+  /* Typography */
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  /* Performance */
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  /* Touch optimization for iPad */
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  overscroll-behavior: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#root {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  text-shadow: var(--glow-md);
+  color: var(--neon-blue);
+}
+
+h2 {
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  color: var(--neon-purple);
+}
+
+h3 {
+  font-size: clamp(1.25rem, 3vw, 2rem);
+  color: var(--neon-pink);
+}
+
+/* Buttons - Bubbly Game Style */
+button, .button {
+  position: relative;
+  padding: 1rem 2rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-primary);
+  background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
+  border: none;
+  border-radius: 2rem;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow:
+    0 4px 15px rgba(0, 212, 255, 0.4),
+    0 8px 30px rgba(184, 48, 255, 0.3),
+    inset 0 -2px 10px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+  touch-action: manipulation;
+}
+
+button::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.3) 0%,
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+button:hover::before,
+button:active::before {
+  opacity: 1;
+}
+
+button:hover {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow:
+    0 6px 20px rgba(0, 212, 255, 0.6),
+    0 12px 40px rgba(184, 48, 255, 0.5),
+    inset 0 -2px 10px rgba(0, 0, 0, 0.3);
+}
+
+button:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Success Button */
+.button-success {
+  background: linear-gradient(135deg, var(--neon-green), #00c896);
+  box-shadow:
+    0 4px 15px rgba(0, 255, 136, 0.4),
+    inset 0 -2px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* Error Button */
+.button-error {
+  background: linear-gradient(135deg, var(--neon-pink), #ff3366);
+  box-shadow:
+    0 4px 15px rgba(255, 0, 110, 0.4),
+    inset 0 -2px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* Input Fields */
+input, textarea {
+  padding: 1rem;
+  font-size: 1rem;
+  font-family: inherit;
+  color: var(--text-primary);
+  background: var(--bg-secondary);
+  border: 2px solid var(--bg-tertiary);
+  border-radius: 1rem;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+input:focus, textarea:focus {
+  border-color: var(--neon-blue);
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+}
+
+/* Cards */
+.card {
+  background: var(--bg-secondary);
+  border-radius: 1.5rem;
+  padding: 2rem;
+  box-shadow:
+    0 10px 40px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Animations */
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Success Animation */
+@keyframes success-burst {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.success-animation {
+  animation: success-burst 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Error Animation */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-10px); }
+  20%, 40%, 60%, 80% { transform: translateX(10px); }
+}
+
+.error-animation {
+  animation: shake 0.5s;
+}
+
+/* Utility Classes */
+.glow-blue {
+  color: var(--neon-blue);
+  text-shadow: var(--glow-md);
+}
+
+.glow-pink {
+  color: var(--neon-pink);
+  text-shadow: var(--glow-md);
+}
+
+.glow-green {
+  color: var(--neon-green);
+  text-shadow: var(--glow-md);
+}
+
+.glow-purple {
+  color: var(--neon-purple);
+  text-shadow: var(--glow-md);
+}
+
+/* Touch Feedback */
+.touch-active {
+  transform: scale(0.95);
+  opacity: 0.8;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--neon-blue);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--neon-purple);
+}
+
+/* Loading Spinner */
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 4px solid var(--bg-tertiary);
+  border-top: 4px solid var(--neon-blue);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+/* iPad Specific Optimizations */
+@media (hover: none) and (pointer: coarse) {
+  button {
+    padding: 1.2rem 2.4rem;
+    font-size: 1.2rem;
+  }
+
+  input, textarea {
+    padding: 1.2rem;
+    font-size: 1.1rem;
+  }
+}
+
+/* Landscape Orientation */
+@media (orientation: landscape) {
+  body {
+    overflow: hidden;
+  }
+}
+
+/* Performance Hint */
+.will-change {
+  will-change: transform, opacity;
+}
+
+/* Prevent text selection during drag */
+.no-select {
+  user-select: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+}
